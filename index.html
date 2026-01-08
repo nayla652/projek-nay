@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Buku Cerdas - E-Commerce Lucu 😊</title>
+    <style>
+        body { 
+            font-family: 'Comic Sans MS', cursive, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #a8edea, #fed6e3); 
+            background-size: 400% 400%; 
+            animation: gradientShift 10s ease infinite; 
+        }
+        @keyframes gradientShift { 
+            0% { background-position: 0% 50%; } 
+            50% { background-position: 100% 50%; } 
+            100% { background-position: 0% 50%; } 
+        }
+        header { 
+            background-color: #ff6b9d; 
+            color: white; 
+            padding: 20px; 
+            text-align: center; 
+            border-radius: 0 0 50px 50px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+        }
+        header h1 { font-size: 2.5em; text-shadow: 2px 2px #ff4081; }
+        nav { 
+            background-color: #4ecdc4; 
+            padding: 15px; 
+            text-align: center; 
+            border-radius: 25px; 
+            margin: 10px auto; 
+            max-width: 800px; 
+        }
+        nav a { 
+            color: white; 
+            margin: 0 10px; 
+            text-decoration: none; 
+            font-weight: bold; 
+            padding: 10px 15px; 
+            border-radius: 20px; 
+            transition: background 0.3s; 
+        }
+        nav a:hover { background-color: #26d0ce; transform: scale(1.1); }
+        .container { 
+            max-width: 1200px; 
+            margin: 20px auto; 
+            padding: 20px; 
+            background: rgba(255,255,255,0.9); 
+            border-radius: 20px; 
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1); 
+        }
+        .book { 
+            border: 2px solid #ff6b9d; 
+            padding: 15px; 
+            margin: 15px; 
+            display: inline-block; 
+            width: 220px; 
+            text-align: center; 
+            border-radius: 15px; 
+            background: #fff; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            transition: transform 0.3s; 
+        }
+        .book:hover { transform: translateY(-5px); }
+        .book img { 
+            width: 100px; 
+            height: 150px; 
+            object-fit: cover; 
+            border-radius: 10px; 
+        }
+        button { 
+            background-color: #ff6b9d; 
+            color: white; 
+            border: none; 
+            padding: 10px 15px; 
+            cursor: pointer; 
+            border-radius: 20px; 
+            font-weight: bold; 
+            transition: background 0.3s; 
+        }
+        button:hover { background-color: #ff4081; }
+        .cart { margin-top: 20px; }
+        .login { 
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0,0,0,0.5); 
+            justify-content: center; 
+            align-items: center; 
+        }
+        .login.show { display: flex; }
+        .login form { 
+            background: #fff; 
+            padding: 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2); 
+        }
+        .page { display: none; }
+        .page.active { display: block; }
+        .favorites, .bestsellers, .recommended { margin-bottom: 20px; }
+        .checkout-result { 
+            background: #ffeaa7; 
+            padding: 15px; 
+            margin-top: 15px; 
+            border-radius: 15px; 
+            border: 2px solid #fdcb6e; 
+            text-align: center; 
+        }
+        h2 { color: #ff6b9d; text-shadow: 1px 1px #fff; }
+        p { font-size: 1.1em; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 Toko Buku Cerdas - E-Commerce Lucu 😊</h1>
+        <p>Buku-buku seru untuk hari-harimu! 🎉</p>
+    </header>
+    <nav>
+        <a onclick="showPage('home')">🏠 Beranda</a>
+        <a onclick="showPage('bestsellers')">⭐ Bestseller</a>
+        <a onclick="showPage('favorites')">❤️ Favorit</a>
+        <a onclick="showPage('login')">🔐 Login</a>
+        <a onclick="showPage('cart')">🛒 Keranjang</a>
+    </nav>
+    
+    <!-- Halaman Beranda -->
+    <div id="home" class="page active container">
+        <h2>📖 Katalog Buku Lengkap</h2>
+        <div id="books"></div>
+    </div>
+    
+    <!-- Halaman Bestseller -->
+    <div id="bestsellers" class="page container">
+        <h2>⭐ Buku Bestseller</h2>
+        <div class="bestsellers">
+            <!-- Buku bestseller akan ditampilkan di sini -->
+        </div>
+    </div>
+    
+    <!-- Halaman Favorit -->
+    <div id="favorites" class="page container">
+        <h2>❤️ Buku Favorit Anda</h2>
+        <div class="favorites">
+            <!-- Buku favorit pengguna -->
+        </div>
+    </div>
+    
+    <!-- Halaman Login -->
+    <div id="login" class="page container">
+        <h2>🔐 Login</h2>
+        <form onsubmit="login(event)">
+            <input type="text" id="username" placeholder="Username" required style="padding: 10px; border-radius: 10px; border: 1px solid #ff6b9d; margin: 5px;">
+            <input type="password" id="password" placeholder="Password" required style="padding: 10px; border-radius: 10px; border: 1px solid #ff6b9d; margin: 5px;">
+            <button type="submit">Login 😊</button>
+        </form>
+        <p>Simulasi: Username: admin, Password: admin</p>
+    </div>
+    
+    <!-- Halaman Keranjang -->
+    <div id="cart" class="page container">
+        <h2>🛒 Keranjang Belanja</h2>
+        <ul id="cartItems"></ul>
+        <button onclick="checkout()">Checkout 🎉</button>
+        <div id="checkoutResult" class="checkout-result" style="display: none;"></div>
+    </div>
+
+    <script>
+        // Data buku dengan gambar nyata (dari Open Library atau sumber publik)
+        const books = [
+            { id: 1, title: "Harry Potter and the Sorcerer's Stone", author: "J.K. Rowling", price: 50000, img: "https://covers.openlibrary.org/b/id/8231993-L.jpg", bestseller: true },
+            { id: 2, title: "The Great Gatsby", author: "F. Scott Fitzgerald", price: 45000, img: "https://covers.openlibrary.org/b/id/7222246-L.jpg", bestseller: false },
+            { id: 3, title: "To Kill a Mockingbird", author: "Harper Lee", price: 55000, img: "https://covers.openlibrary.org/b/id/7222247-L.jpg", bestseller: true },
+            { id: 4, title: "1984", author: "George Orwell", price: 40000, img: "https://covers.openlibrary.org/b/id/7222248-L.jpg", bestseller: false },
+            { id: 5, title: "Pride and Prejudice", author: "Jane Austen", price: 48000, img: "https://covers.openlibrary.org/b/id/7222249-L.jpg", bestseller: true },
+            { id: 6, title: "The Catcher in the Rye", author: "J.D. Salinger", price: 42000, img: "https://covers.openlibrary.org/b/id/7222250-L.jpg", bestseller: false },
+            { id: 7, title: "Lord of the Rings", author: "J.R.R. Tolkien", price: 60000, img: "https://covers.openlibrary.org/b/id/7222251-L.jpg", bestseller: true },
+            { id: 8, title: "Dune", author: "Frank Herbert", price: 52000, img: "https://covers.openlibrary.org/b/id/7222252-L.jpg", bestseller: false },
+            { id: 9, title: "The Hobbit", author: "J.R.R. Tolkien", price: 47000, img: "https://covers.openlibrary.org/b/id/7222253-L.jpg", bestseller: false },
+            { id: 10, title: "Brave New World", author: "Aldous Huxley", price: 43000, img: "https://covers.openlibrary.org/b/id/7222254-L.jpg", bestseller: true }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let user = null; // Simulasi user login
+        let favorites = JSON.parse(localStorage.getItem('favorites')) || []; // Favorit disimpan di localStorage
+
+        // Fungsi untuk menampilkan halaman
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            if (pageId === 'cart') {
+                displayCart();
+            }
+        }
+
+        // Fungsi untuk menampilkan buku di beranda
+        function displayBooks() {
+            const booksContainer = document.getElementById('books');
+            books.forEach(book => {
+                const bookDiv = document.createElement('div');
+                bookDiv.className = 'book';
+                bookDiv.innerHTML = `
+                    <img src="${book.img}" alt="${book.title}">
+                    <h4>${book.title} 📖</h4>
+                    <p>${book.author} ✍️</p>
+                    <p>Rp ${book.price} 💰</p>
+                    <button onclick="addToCart(${book.id})">Tambah ke Keranjang 🛒</button>
+                    <button onclick="addToFavorites(${book.id})">Tambah ke Favorit ❤️</button>
+                `;
+                booksContainer.appendChild(bookDiv);
+            });
+        }
+
+        // Tampilkan bestseller
+        function displayBestsellers() {
+            const bestsellersContainer = document.querySelector('.bestsellers');
+            const bestsellers = books.filter(book => book.bestseller);
+            bestsellers.forEach(book => {
+                const bookDiv = document.createElement('div');
+                bookDiv.className = 'book';
+                bookDiv.innerHTML = `
+                    <img src="${book.img}" alt="${book.title}">
+                    <h4>${book.title} ⭐</h4>
+                    <p>${book.author} ✍️</p>
+                    <p>Rp ${book.price} 💰</p>
+                    <button onclick="addToCart(${book.id})">Tambah ke Keranjang 🛒</button>
+                `;
+                bestsellersContainer.appendChild(bookDiv);
+            });
+        }
+
+        // Tampilkan favorit
+        function displayFavorites() {
+            const favoritesContainer = document.querySelector('.favorites');
+            favoritesContainer.innerHTML = '';
+            favorites.forEach(id => {
+                const book = books.find(b => b.id === id);
+                if (book) {
+                    const bookDiv = document.createElement('div');
+                    bookDiv.className = 'book';
+                    bookDiv.innerHTML = `
+                        <img src="${book.img}" alt="${book.title}">
+                        <h4>${book.title} ❤️</h4>
+                        <p>${book.author} ✍️</p>
+                        <p>Rp ${book.price} 💰</p>
+                        <button onclick="addToCart(${book.id})">Tambah ke Keranjang 🛒</button>
+                    `;
+                    favoritesContainer.appendChild(bookDiv);
+                }
+            });
+        }
+
+        // Rekomendasi berdasarkan favorit (sederhana: buku dengan author yang sama)
+        function displayRecommended() {
+            const recommendedContainer = document.querySelector('.recommended');
+            recommendedContainer.innerHTML = '';
+            if (favorites.length > 0) {
+                const favAuthors = favorites.map(id => books.find(b => b.id === id)?.author).filter(Boolean);
+                const recommended = books.filter(book => favAuthors.includes(book.author) && !favorites.includes(book.id));
+                recommended.forEach(book => {
+                    const bookDiv = document.createElement('div');
+                    bookDiv.className = 'book';
+                    bookDiv.innerHTML = `
+                        <img src="${book.img}" alt="${book.title}">
+                        <h4>${book.title} 💡</h4>
+                        <p>${book.author} ✍️</p>
+                        <p>Rp ${book.price} 💰</p>
+                        <button onclick="addToCart(${book.id})">Tambah ke Keranjang 🛒</button>
+                    `;
+                    recommendedContainer.appendChild(bookDiv);
+                });
+            }
+        }
+
+        // Tambah ke keranjang
+        function addToCart(id) {
+            const book = books.find(b => b.id === id);
+            cart.push(book);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(`${book.title} ditambahkan ke keranjang! 🛒`);
+        }
+
+        // Tambah ke favorit
+        function addToFavorites(id) {
+            if (!favorites.includes(id)) {
+                favorites.push(id);
+                localStorage.setItem('favorites', JSON.stringify(favorites));
+                displayFavorites();
+                displayRecommended(); // Update rekomendasi
+                alert('Ditambahkan ke favorit! ❤️');
+            }
+        }
+
+        // Tampilkan keranjang
+        function displayCart() {
+            const cartItems = document.getElementById('cartItems');
+            cartItems.innerHTML = '';
+            cart.forEach((book, index) => {
+                const li = document.createElement('li');
+                li.textContent = `${book.title} - Rp ${book.price} 📖`;
+                cartItems.appendChild(li);
+            });
+        }
+
+        // Checkout dan tampilkan hasil
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Keranjang kosong! 😢');
+                return;
+            }
+            const total = cart.reduce((sum, book) => sum + book.price, 0);
+            const checkoutResult = document.getElementById('checkoutResult');
+            checkoutResult.innerHTML = `
+                <h3>🎉 Hasil Checkout</h3>
+                <p>Total Item: ${cart.length} 📚</p>
+                <p>Total Harga: Rp ${total} 💸</p>
+                <p>Status: Pembayaran berhasil (simulasi) ✅</p>
+                <p>Terima kasih telah berbelanja! 😊</p>
+            `;
+            checkoutResult.style.display = 'block';
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            displayCart();
+        }
+
+        // Login sederhana
+        function login(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            // Simulasi login (username: admin, password: admin)
+            if (username === 'admin' && password === 'admin') {
+                user = username;
+                alert('Login berhasil! 😊');
+                showPage('home'); // Kembali ke beranda setelah login
+            } else {
+                alert('Username atau password salah! 😔');
+            }
+        }
+
+        // Inisialisasi
+        displayBooks();
+        displayBestsellers();
+        displayFavorites();
+        displayRecommended();
+    </script>
+</body>
+</html>
